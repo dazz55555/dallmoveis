@@ -138,13 +138,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: -0.0
 
 /* ---------- Loja e marcenaria ---------- */
 .pair { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); margin-top: clamp(44px, 6vw, 88px); }
-.pair article:last-child { margin-top: clamp(0px, 9vw, 140px); }
-.pair img { width: 100%; object-fit: cover; }
-.pair article:first-child img { aspect-ratio: 5 / 4; object-position: 50% 30%; }
-.pair article:last-child img { aspect-ratio: 1; }
+/* Mesma altura nas duas fotos: topo, base e títulos ficam na mesma linha. */
+.pair img { width: 100%; height: clamp(300px, 42vw, 620px); object-fit: cover; }
+.pair article:first-child img { object-position: 50% 30%; }
 .pair h3 { font-size: clamp(30px, 3.2vw, 46px); margin-top: 26px; }
 .pair p { color: var(--muted); margin-top: 12px; max-width: 46ch; }
-@media (max-width: 700px) { .pair { grid-template-columns: minmax(0, 1fr); gap: 52px; } .pair article:last-child { margin-top: 0; } }
+@media (max-width: 700px) { .pair { grid-template-columns: minmax(0, 1fr); gap: 52px; } .pair img { height: auto; aspect-ratio: 5 / 4; } }
 
 /* ---------- Projetos ---------- */
 .projects { background: var(--ink); color: #fff; overflow: clip; }

@@ -212,7 +212,7 @@ const openBox = (() => {
       t.setAttribute('aria-pressed', on);
       $(`#passos-${t.dataset.to}`).hidden = !on;
     });
-    cta.href = `https://wa.me/5544999047897?text=${encodeURIComponent(tab.dataset.msg)}`;
+    cta.href = `https://wa.me/5544998075004?text=${encodeURIComponent(tab.dataset.msg)}`;
     $('span', cta).textContent = tab.dataset.cta;
   };
   tabs.forEach((t) => { t.onclick = () => set(t); });

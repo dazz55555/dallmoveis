@@ -211,14 +211,16 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: -0.0
 @media (max-width: 520px) { .steps li { grid-template-columns: minmax(0, 1fr); } .switch { display: grid; } }
 
 /* ---------- Vitrine da loja ---------- */
-.shop { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(14px, 2vw, 30px); margin-top: clamp(44px, 6vw, 80px); align-items: end; }
+.shop { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(14px, 2vw, 30px); margin-top: clamp(44px, 6vw, 80px); }
+/* Subgrid: fotos na mesma base e títulos na mesma linha, mesmo se uma legenda quebrar. */
+.shop figure { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
 .shop figure:nth-child(1) { grid-column: span 5; }
 .shop figure:nth-child(2) { grid-column: span 4; }
 .shop figure:nth-child(3) { grid-column: span 3; }
-.shop img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.shop img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; align-self: end; }
 .shop figcaption { margin-top: 14px; font-weight: 700; font-size: 18px; }
 .shop figcaption span { display: block; font-weight: 400; font-size: 16px; color: var(--muted); }
-@media (max-width: 700px) { .shop figure:nth-child(1) { grid-column: 1 / -1; } .shop figure:nth-child(n + 2) { grid-column: span 6; } }
+@media (max-width: 700px) { .shop { row-gap: 32px; } .shop figure:nth-child(1) { grid-column: 1 / -1; } .shop figure:nth-child(n + 2) { grid-column: span 6; } }
 
 /* ---------- Avaliações ---------- */
 .reviews { background: var(--red); color: #fff; position: relative; overflow: clip; }
